@@ -54,6 +54,14 @@ MAX_CONSECUTIVE_RESPONSE_FAILURES = 5
 MAX_DEBUG_FILES = 20
 MISMATCH_RATIO = 0.8
 
+STATS = {
+    "requests": 0,
+    "reviews": 0,
+    "retries": 0,
+    "api_time": 0.0,
+    "started_at": 0.0,
+}
+
 # Products in these statuses are never requested again.
 ACTIVE_FILTER = "status NOT IN ('completed','skipped_zero','unavailable')"
 
@@ -160,19 +168,29 @@ def fetch_reviews(session, product_id, page, extra=None):
     """
     params = {**REVIEW_PARAMS, "product_id": product_id,
               "limit": REVIEW_LIMIT, "page": page, **(extra or {})}
-    delay = max(0.5, float(getattr(cfg, "REQUEST_DELAY", 1)))
+    # delay = max(0.5, float(getattr(cfg, "REQUEST_DELAY", 1)))
+    delay = 0.05
     attempts = max(1, int(getattr(cfg, "MAX_RETRIES", 3)))
 
     for attempt in range(attempts):
         invalid_response = False
         response = None
-        wait = max(5, delay) * 2 ** attempt
+        # wait = max(5, delay) * 2 ** attempt
+        wait = 0.05 * 2 ** attempt
         requested_at = now()
+
+        STATS["requests"] += 1
+        start = time.perf_counter()
+
         try:
-            response = session.get(cfg.REVIEW_API, params=params, timeout=cfg.TIMEOUT)
+            response = session.get(
+                cfg.REVIEW_API, params=params, timeout=cfg.TIMEOUT
+            )
         except (requests.ConnectionError, requests.Timeout) as exc:
+            STATS["api_time"] += time.perf_counter() - start
             message = f"Network error: {exc}"
         else:
+            STATS["api_time"] += time.perf_counter() - start
             status = response.status_code
             if status in (401, 403):
                 raise with_request_info(CollectionBlocked(
@@ -215,7 +233,8 @@ def fetch_reviews(session, product_id, page, extra=None):
                         f"Possible access restriction for product {product_id}, page {page}."
                     ), requested_at, response, attempt + 1)
                 invalid_response = True
-                wait = max(wait, 10, retry_after(response))
+                # wait = max(wait, 10, retry_after(response))
+                wait = max(wait, 0.05, retry_after(response))
 
         if attempt + 1 == attempts:
             if invalid_response:
@@ -227,11 +246,13 @@ def fetch_reviews(session, product_id, page, extra=None):
                 f"Product {product_id}, page {page}: {message}; "
                 f"failed after {attempts} attempts. Check API access before resuming."
             ), requested_at, response, attempt + 1)
-        wait *= random.uniform(0.8, 1.2)
+        wait *= random.uniform(1.0, 1.2)
         tqdm.write(
             f"[RETRY] Product {product_id}, page {page}: {message}; "
             f"attempt {attempt + 1}/{attempts}, waiting {wait:.1f}s"
         )
+
+        STATS["retries"] += 1
         time.sleep(wait)
 
 
@@ -513,6 +534,8 @@ def collect_product(db, session, task):
             db.execute(
                 "UPDATE progress SET next_page=?,status=?,updated_at=?,error_message=?,retries=0 WHERE product_id=?",
                 (page + 1, "completed" if completed else "in_progress", stamp, warning, pid))
+        STATS["reviews"] += added
+        
         if completed:
             return cid
         page += 1
@@ -734,7 +757,24 @@ def run_collection():
             if tasks:
                 preflight(session)
             consecutive_failures = 0
-            for task in tqdm(tasks, desc="Collecting reviews", unit="product"):
+
+            STATS.update({
+                "requests": 0,
+                "reviews": 0,
+                "retries": 0,
+                "api_time": 0.0,
+                "started_at": time.perf_counter(),
+            })
+
+            pbar = tqdm(
+                tasks,
+                desc="Collecting reviews",
+                unit="book",
+                dynamic_ncols=True,
+                smoothing=0.05,
+            )
+
+            for task in pbar:
                 cid = task["category_id"]
                 if active_category is not None and cid != active_category:
                     export_category(db, active_category)
@@ -773,6 +813,25 @@ def run_collection():
                     set_product_status(db, task["product_id"], status, str(exc) or type(exc).__name__)
                     log_review_error(db, task, exc, status, error_context)
                     raise
+                finally:
+                    elapsed = max(
+                        time.perf_counter() - STATS["started_at"],
+                        0.001
+                    )
+
+                    req_rate = STATS["requests"] / elapsed
+                    avg_api = STATS["api_time"] / max(STATS["requests"], 1)
+
+                    pbar.set_postfix(
+                        API=STATS["requests"],
+                        Reviews=STATS["reviews"],
+                        **{
+                            "req/s": f"{req_rate:.2f}",
+                            "Retry": STATS["retries"],
+                            "API avg": f"{avg_api:.2f}s",
+                        },
+                        refresh=False,
+                    )
         remaining = db.execute(f"SELECT COUNT(*) FROM progress WHERE {ACTIVE_FILTER}").fetchone()[0]
         if remaining:
             print(f"[PARTIAL] Collection pass finished; {remaining:,} products remain incomplete.")

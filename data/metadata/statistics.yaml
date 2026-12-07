@@ -1,0 +1,399 @@
+dataset:
+  name: Tiki Book Reviews
+  stage: raw
+  language_target: vi
+  task: ABSA
+audit:
+  generated_at: '2026-12-07T21:28:28.324192+07:00'
+  books:
+    total_rows: 119972
+    total_columns: 20
+    unique_product_ids: 119621
+    missing_product_ids: 0
+    invalid_product_ids: 0
+    duplicate_product_rows: 351
+    exact_duplicate_rows: 0
+  reviews:
+    total_rows: 1444873
+    expected_rows: 1444873
+    row_count_difference: 0
+    total_columns: 31
+    unique_review_ids: 1444871
+    duplicated_review_ids: 2
+    duplicate_review_rows: 2
+    missing_review_ids: 0
+    invalid_review_ids: 0
+    unique_product_ids: 31382
+    missing_product_ids: 0
+    invalid_product_ids: 0
+    missing_ratings: 0
+    invalid_ratings: 0
+    orphan_reviews: 0
+    orphan_product_ids: 0
+  relationships:
+    unique_books_product_ids: 119621
+    unique_reviews_product_ids: 31382
+    matched_product_ids: 31382
+    books_without_collected_reviews: 88239
+    orphan_product_ids: 0
+    orphan_reviews: 0
+  missing_values:
+    books:
+      product_id: 0
+      product_name: 0
+      mpid: 0
+      spid: 0
+      sku: 0
+      url_key: 0
+      original_price: 0
+      price: 0
+      discount: 0
+      discount_rate: 0
+      quantity_sold: 0
+      rating_average: 0
+      review_count: 0
+      impression_rating: 0
+      category_id: 0
+      page: 0
+      position: 0
+      page_position: 0
+      is_ad: 0
+      collected_at: 0
+    reviews:
+      review_id: 0
+      product_id: 0
+      spid: 4733
+      seller_id: 5821
+      seller_name: 5821
+      customer_id: 0
+      title: 16
+      content: 934638
+      rating: 0
+      status: 0
+      score: 1095
+      new_score: 0
+      thank_count: 0
+      comment_count: 0
+      image_count: 0
+      customer_region: 1444873
+      is_purchased: 1095
+      customer_created_at: 224584
+      customer_total_reviews: 1815
+      customer_total_thanks: 1815
+      purchased_at: 8239
+      created_at: 0
+      review_created_date: 36961
+      delivery_date: 36961
+      delivery_rating: 0
+      vote_attributes: 0
+      product_attributes: 0
+      category_id: 0
+      page: 0
+      page_position: 0
+      collected_at: 0
+  rating_distribution:
+    5: 1256573
+    4: 135390
+    2: 10026
+    3: 26351
+    1: 16533
+  text_availability:
+    total_reviews: 1444873
+    with_content: 510235
+    without_content: 934638
+    content_retention_rate: 0.3531348429931212
+    by_rating:
+      1:
+        total: 16533
+        with_content: 16119
+        without_content: 414
+        retention_rate_pct: 97.4959172563963
+      2:
+        total: 10026
+        with_content: 9748
+        without_content: 278
+        retention_rate_pct: 97.22720925593457
+      3:
+        total: 26351
+        with_content: 21986
+        without_content: 4365
+        retention_rate_pct: 83.4351637509013
+      4:
+        total: 135390
+        with_content: 55580
+        without_content: 79810
+        retention_rate_pct: 41.05177634980427
+      5:
+        total: 1256573
+        with_content: 406802
+        without_content: 849771
+        retention_rate_pct: 32.373924953027
+    association_analysis:
+      method: Chi-square test of independence
+      chi_square: 78228.23747786086
+      degrees_of_freedom: 4
+      p_value: 0.0
+      cramers_v: 0.23268422177358544
+eda:
+  review_length:
+    generated_at: '2026-12-07T22:12:26.544173+07:00'
+    total_reviews: 510235
+    scope: non-empty review content before deduplication
+    definitions:
+      char_count: Unicode code point count
+      word_count: Whitespace-separated unit count
+    statistics:
+      char_count:
+        count: 510235.0
+        mean: 92.76361676482405
+        std: 179.60796028061392
+        min: 1.0
+        1%: 2.0
+        5%: 3.0
+        10%: 5.0
+        25%: 17.0
+        50%: 46.0
+        75%: 95.0
+        90%: 198.0
+        95%: 351.0
+        99%: 792.0
+        max: 26480.0
+        IQR: 78.0
+        skewness: 19.42981269550707
+        kurtosis: 1945.5156257696074
+      char_count_no_space:
+        count: 510235.0
+        mean: 72.78079904357796
+        std: 139.05492137040048
+        min: 1.0
+        1%: 2.0
+        5%: 3.0
+        10%: 5.0
+        25%: 14.0
+        50%: 37.0
+        75%: 75.0
+        90%: 154.0
+        95%: 273.0
+        99%: 616.0
+        max: 20436.0
+        IQR: 61.0
+        skewness: 19.300303260334573
+        kurtosis: 1921.3172354407266
+      word_count:
+        count: 510235.0
+        mean: 20.805656217233235
+        std: 39.925206753469816
+        min: 1.0
+        1%: 1.0
+        5%: 1.0
+        10%: 1.0
+        25%: 4.0
+        50%: 10.0
+        75%: 21.0
+        90%: 44.0
+        95%: 79.0
+        99%: 176.6599999999744
+        max: 5851.0
+        IQR: 17.0
+        skewness: 19.152493142348856
+        kurtosis: 1899.8569201087282
+    iqr_analysis:
+      char_count:
+        total: 510235
+        q1: 17.0
+        q3: 95.0
+        iqr: 78.0
+        lower_bound: -100.0
+        upper_bound: 212.0
+        below_lower: 0
+        above_upper: 46543
+        outside_total: 46543
+        below_rate_pct: 0.0
+        above_rate_pct: 9.12187521436201
+        outside_rate_pct: 9.12187521436201
+        remaining: 463692
+        retention_rate_pct: 90.878124785638
+      char_count_no_space:
+        total: 510235
+        q1: 14.0
+        q3: 75.0
+        iqr: 61.0
+        lower_bound: -77.5
+        upper_bound: 166.5
+        below_lower: 0
+        above_upper: 46218
+        outside_total: 46218
+        below_rate_pct: 0.0
+        above_rate_pct: 9.058179074348093
+        outside_rate_pct: 9.058179074348093
+        remaining: 464017
+        retention_rate_pct: 90.94182092565191
+      word_count:
+        total: 510235
+        q1: 4.0
+        q3: 21.0
+        iqr: 17.0
+        lower_bound: -21.5
+        upper_bound: 46.5
+        below_lower: 0
+        above_upper: 48146
+        outside_total: 48146
+        below_rate_pct: 0.0
+        above_rate_pct: 9.436044175722952
+        outside_rate_pct: 9.436044175722952
+        remaining: 462089
+        retention_rate_pct: 90.56395582427706
+    reference_length_analysis:
+      reference_characters: 850
+      above_reference: 4243
+      above_reference_rate_pct: 0.8315776063970524
+  text_quality:
+    generated_at: '2026-12-07T22:45:14.414251+07:00'
+    total_reviews: 510235
+    emoji:
+      total_reviews: 510235
+      reviews_with_emoji: 17754
+      reviews_without_emoji: 492481
+      emoji_only_reviews: 1653
+      total_emojis: 34628
+      maximum_emoji_count: 101
+      above_10pct_ratio: 7827
+    url:
+      affected_reviews: 155
+      total_urls: 163
+      affected_rate_pct: 0.03037815908355954
+    unicode:
+    - feature: line_feed_count
+      affected_reviews: 41775
+      total_occurrences: 87524
+      affected_pct: 8.1874038433
+    - feature: carriage_return_count
+      affected_reviews: 12767
+      total_occurrences: 31099
+      affected_pct: 2.5021803679
+    - feature: repeated_whitespace_count
+      affected_reviews: 11854
+      total_occurrences: 16001
+      affected_pct: 2.3232432115
+    - feature: zero_width_joiner_count
+      affected_reviews: 277
+      total_occurrences: 572
+      affected_pct: 0.0542887101
+    - feature: non_breaking_space_count
+      affected_reviews: 88
+      total_occurrences: 240
+      affected_pct: 0.0172469548
+    - feature: tab_count
+      affected_reviews: 44
+      total_occurrences: 288
+      affected_pct: 0.0086234774
+    - feature: zero_width_space_count
+      affected_reviews: 10
+      total_occurrences: 16
+      affected_pct: 0.0019598812
+    - feature: line_separator_count
+      affected_reviews: 3
+      total_occurrences: 6
+      affected_pct: 0.0005879644
+    - feature: bom_count
+      affected_reviews: 3
+      total_occurrences: 4
+      affected_pct: 0.0005879644
+    - feature: zero_width_non_joiner_count
+      affected_reviews: 2
+      total_occurrences: 5
+      affected_pct: 0.0003919762
+    - feature: replacement_char_count
+      affected_reviews: 1
+      total_occurrences: 1
+      affected_pct: 0.0001959881
+    - feature: paragraph_separator_count
+      affected_reviews: 0
+      total_occurrences: 0
+      affected_pct: 0.0
+    duplicate_content:
+      total_reviews: 510235
+      unique_content: 372629
+      repeated_content_groups: 17916
+      rows_in_repeated_groups: 155522
+      excess_duplicate_content_rows: 137606
+      maximum_content_frequency: 7001
+    cross_product_repetition:
+      total_groups: 22962
+      affected_reviews: 70816
+      maximum_products: 104
+  filtering_simulation:
+    status: experimental
+    thresholds:
+      minimum_words: 5
+      maximum_characters: 850
+      maximum_emoji_ratio: 0.1
+    steps:
+    - step: Initial corpus
+      removed: 0
+      remaining: 510235
+      retention_pct: 100.0
+    - step: Minimum length
+      removed: 137675
+      remaining: 372560
+      retention_pct: 73.0173351495
+    - step: Maximum length
+      removed: 4243
+      remaining: 368317
+      retention_pct: 72.1857575431
+    - step: Exclude URL reviews
+      removed: 119
+      remaining: 368198
+      retention_pct: 72.1624349564
+    - step: Exclude emoji-only
+      removed: 0
+      remaining: 368198
+      retention_pct: 72.1624349564
+    - step: Maximum emoji ratio
+      removed: 4707
+      remaining: 363491
+      retention_pct: 71.2399188609
+    rating_distribution:
+    - rating: 1
+      before: 16119
+      after: 15691
+      retention_pct: 97.3447484335
+      before_pct: 3.1591325566
+      after_pct: 4.3167506211
+    - rating: 2
+      before: 9748
+      after: 9456
+      retention_pct: 97.0045137464
+      before_pct: 1.9104922242
+      after_pct: 2.6014399256
+    - rating: 3
+      before: 21986
+      after: 20872
+      retention_pct: 94.9331392704
+      before_pct: 4.3089948749
+      after_pct: 5.7420954026
+    - rating: 4
+      before: 55580
+      after: 43245
+      retention_pct: 77.8067650234
+      before_pct: 10.893019883
+      after_pct: 11.8971308781
+    - rating: 5
+      before: 406802
+      after: 274227
+      retention_pct: 67.4104355436
+      before_pct: 79.7283604614
+      after_pct: 75.4425831726
+    deduplication_comparison:
+    - method: Exact content
+      unique_content: 333363
+      duplicate_rows: 30128
+      retention_pct: 91.7114866668
+    - method: Normalized content
+      unique_content: 333052
+      duplicate_rows: 30439
+      retention_pct: 91.6259274645
+    - method: Case-insensitive content
+      unique_content: 330850
+      duplicate_rows: 32641
+      retention_pct: 91.0201352991

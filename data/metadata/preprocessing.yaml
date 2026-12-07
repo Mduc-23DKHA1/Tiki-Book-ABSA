@@ -1,0 +1,98 @@
+preprocessing:
+  version: '0.1'
+  status: experimental
+  generated_at: '2026-12-07T22:56:55.337717+07:00'
+  configuration:
+    minimum_words: 5
+    maximum_characters: 850
+    maximum_emoji_ratio: 0.1
+    unicode_normalization: NFC
+    deduplication: casefold
+    exclude_url: true
+    exclude_emoji_only: true
+    filter_measurement: before_normalization
+    word_count_definition: Whitespace-separated units
+    representative_selection: first_source_occurrence
+  record_counts:
+    raw_reviews: 1444873
+    identifier_excluded: 4
+    empty_content: 934636
+    non_empty_content: 510233
+    after_filtering: 363491
+    normalized_modified: 50031
+    duplicate_content_excluded: 32641
+    clean_reviews: 330850
+    excluded_reviews: 1114023
+    mapping_rows: 363491
+    retention_pct_raw: 22.898206278337266
+    retention_pct_text: 64.84292470302783
+  filtering_steps:
+  - rule: short_review
+    affected_independently: 137673
+    removed_at_step: 137673
+    remaining: 372560
+  - rule: long_review
+    affected_independently: 4243
+    removed_at_step: 4243
+    remaining: 368317
+  - rule: contains_url
+    affected_independently: 155
+    removed_at_step: 119
+    remaining: 368198
+  - rule: emoji_only
+    affected_independently: 1653
+    removed_at_step: 0
+    remaining: 368198
+  - rule: excessive_emoji_ratio
+    affected_independently: 7827
+    removed_at_step: 4707
+    remaining: 363491
+  exclusion_reasons:
+    empty_content: 934636
+    short_review: 137673
+    duplicate_normalized_content: 32641
+    excessive_emoji_ratio: 4707
+    long_review: 4243
+    contains_url: 119
+    conflicting_review_id: 4
+  rating_distribution:
+    raw:
+      1: 16533
+      2: 10026
+      3: 26351
+      4: 135390
+      5: 1256573
+    non_empty_content:
+      1: 16119
+      2: 9748
+      3: 21986
+      4: 55580
+      5: 406800
+    after_filtering:
+      1: 15691
+      2: 9456
+      3: 20872
+      4: 43245
+      5: 274227
+    representatives:
+      1: 14984
+      2: 9243
+      3: 20301
+      4: 41345
+      5: 244977
+  quality_flags:
+    mixed_rating_content_groups: 1065
+    replacement_character_reviews: 1
+    requires_threshold_review: 0
+  validation:
+    record_accounting: PASS
+    unique_review_ids: PASS
+    unique_content_ids: PASS
+    source_mapping: PASS
+    semantic_quality: PENDING
+    spam_validation: PENDING
+  dependencies:
+    pandas: 3.1.2
+    emoji: 2.16.0
+    pyyaml: 6.0.4
+  runtime_seconds: 236.84

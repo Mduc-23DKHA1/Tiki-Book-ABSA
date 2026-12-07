@@ -29,11 +29,21 @@ credentials.json
 data/raw/*
 data/clean/*
 data/metadata/*
+data/audit/*
 
 # Preserve directory structure
 !data/raw/.gitkeep
 !data/clean/.gitkeep
 !data/metadata/.gitkeep
+!data/audit/.gitkeep
+
+# Public dataset metadata
+!data/metadata/metadata.yaml
+!data/metadata/statistics.yaml
+!data/metadata/schema.yaml
+!data/metadata/manifest.yaml
+!data/metadata/inventory.yaml
+!data/metadata/preprocessing.yaml
 
 # ==================================================
 # LOGS AND TEMPORARY FILES
@@ -78,6 +88,11 @@ dist/
 *.db
 *.sqlite
 *.sqlite3
+
+# SQLite temporary files
+*-wal
+*-shm
+*-journal
 
 # ==================================================
 # OPERATING SYSTEM FILES

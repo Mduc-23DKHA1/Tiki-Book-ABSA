@@ -168,3 +168,51 @@ HEADERS = {
     "User-Agent": "Tiki-ABSA-Research/1.0",
     "Accept": "application/json"
 }
+
+
+# ==================================================
+# REVIEW PREPROCESSING CONFIGURATION
+# ==================================================
+
+PREPROCESS_VERSION = "0.1"
+
+PREPROCESS_MIN_WORDS = 5
+PREPROCESS_MAX_CHARS = 850
+PREPROCESS_MAX_EMOJI_RATIO = 0.10
+
+PREPROCESS_DEDUP_METHOD = "casefold"
+
+PREPROCESS_EXCLUDE_URL = True
+PREPROCESS_EXCLUDE_EMOJI_ONLY = True
+
+PREPROCESS_UNICODE_FORM = "NFC"
+
+# ==================================================
+# PREPROCESSING PATHS
+# ==================================================
+
+PREPROCESS_PROJECT_DIR = Path(__file__).resolve().parent
+
+PREPROCESS_INPUT = (
+    PREPROCESS_PROJECT_DIR / "data/raw/reviews.csv"
+)
+
+PREPROCESS_CLEAN_DIR = (
+    PREPROCESS_PROJECT_DIR / "data/clean"
+)
+
+PREPROCESS_OUTPUT = (
+    PREPROCESS_CLEAN_DIR / "reviews.csv"
+)
+
+PREPROCESS_EXCLUDED = (
+    PREPROCESS_CLEAN_DIR / "excluded/reviews_excluded.csv"
+)
+
+PREPROCESS_MAPPING = (
+    PREPROCESS_CLEAN_DIR / "review_mapping.csv"
+)
+
+PREPROCESS_METADATA = (
+    PREPROCESS_PROJECT_DIR / "data/metadata/preprocessing.yaml"
+)

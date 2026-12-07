@@ -21,7 +21,7 @@ openpyxl
 regex
 underthesea
 langdetect
-
+emoji
 # ==================================================
 # STATISTICAL ANALYSIS
 # ==================================================
